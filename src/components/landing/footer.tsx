@@ -6,15 +6,18 @@ export default function Footer() {
     { href: "#features", label: "Features" },
     { href: "#benefits", label: "Benefits" },
     { href: "#contact", label: "Contact" },
-    { href: "#", label: "Privacy Policy" },
-    { href: "#", label: "Terms of Service" },
   ];
 
+  const legalLinks = [
+    { href: "#", label: "Privacy Policy" },
+    { href: "#", label: "Terms of Service" },
+  ]
+
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-primary text-primary-foreground w-full">
       <div className="container py-12 md:py-16">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4 lg:col-span-5">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-12 lg:col-span-4">
             <Link href="/" className="flex items-center space-x-2">
               <Rocket className="h-8 w-8" />
               <span className="font-bold text-2xl font-headline">Launchpad</span>
@@ -23,7 +26,7 @@ export default function Footer() {
               The clean, responsive landing page for your next big idea.
             </p>
           </div>
-          <div className="md:col-span-4 lg:col-span-3">
+          <div className="md:col-span-3 lg:col-span-2">
             <h3 className="font-semibold text-lg font-headline">Navigate</h3>
             <ul className="mt-4 space-y-2">
               {navLinks.map((link) => (
@@ -38,8 +41,23 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div className="md:col-span-4 lg:col-span-4">
-            <h3 className="font-semibold text-lg font-headline">Follow Us</h3>
+          <div className="md:col-span-3 lg:col-span-2">
+            <h3 className="font-semibold text-lg font-headline">Legal</h3>
+            <ul className="mt-4 space-y-2">
+              {legalLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="md:col-span-6 lg:col-span-4">
+             <h3 className="font-semibold text-lg font-headline">Follow Us</h3>
             <div className="flex items-center space-x-4 mt-4">
               <a href="#" className="text-primary-foreground/70 hover:text-primary-foreground">
                 <Twitter className="h-6 w-6" />
