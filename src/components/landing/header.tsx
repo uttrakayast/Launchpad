@@ -35,8 +35,8 @@ export default function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center space-x-2">
-           <Button asChild className="hidden md:inline-flex">
+        <div className="flex items-center space-x-4">
+          <Button asChild className="hidden md:inline-flex">
             <a href="#contact">Get Started</a>
           </Button>
           <div className="md:hidden">
