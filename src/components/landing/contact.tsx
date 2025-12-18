@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useEffect, useRef, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { submitContactForm } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,7 @@ function SubmitButton() {
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const initialState = { message: "", errors: null, isSpam: undefined, reason: null };
-  const [state, formAction] = useFormState(submitContactForm, initialState);
+  const [state, formAction] = useActionState(submitContactForm, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function Contact() {
               </div>
             </div>
             <SubmitButton />
-             {state.message && state.isSpam === undefined && !state.errors && (
+             {state.message && state.isSpam === undefined && state.errors && (
                 <p className="text-sm font-medium text-destructive">{state.message}</p>
               )}
           </form>
