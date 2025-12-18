@@ -78,7 +78,7 @@ export default function Contact() {
               </div>
             </div>
             <SubmitButton />
-             {state.message && state.isSpam === undefined && state.errors === undefined && (
+             {state.message && state.isSpam === undefined && !state.errors && (
                 <p className="text-sm font-medium text-destructive">{state.message}</p>
               )}
           </form>
